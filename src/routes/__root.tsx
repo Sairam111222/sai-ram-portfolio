@@ -7,6 +7,7 @@ import {
   HeadContent,
   Scripts,
   ScriptOnce,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -35,7 +36,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -53,7 +54,10 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
-            onClick={() => { router.invalidate(); reset(); }}
+            onClick={() => {
+              router.invalidate();
+              reset();
+            }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
           >
             Try again
@@ -75,26 +79,27 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Sai Ram Krishna — AI & Full Stack Developer" },
+      { title: "Sai Ram Krishna — AI & Software Developer" },
       {
         name: "description",
         content:
-          "Portfolio of Chundru Sai Ram Krishna — AI, Full Stack, and Mobile developer building scalable, AI-powered products. Open to internships.",
+          "Portfolio of Chundru Sai Ram Krishna — AI & Software Developer with hands-on experience in machine learning, React, React Native, and LLM workflow automation.",
       },
       { name: "author", content: "Chundru Sai Ram Krishna" },
       { name: "theme-color", content: "#0b0b12" },
-      { property: "og:title", content: "Sai Ram Krishna — AI & Full Stack Developer" },
+      { property: "og:title", content: "Sai Ram Krishna — AI & Software Developer" },
       {
         property: "og:description",
         content:
-          "AI, Full Stack, and Mobile developer. Projects in machine learning, React, and React Native. Open to internships.",
+          "AI & Software Developer building ML systems, responsive web apps, React Native mobile apps, and structured AI workflows.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Sai Ram Krishna — AI & Full Stack Developer" },
+      { name: "twitter:title", content: "Sai Ram Krishna — AI & Software Developer" },
       {
         name: "twitter:description",
-        content: "AI, Full Stack, and Mobile developer. Open to internships.",
+        content:
+          "AI & Software Developer building ML systems, React web apps, and React Native mobile apps.",
       },
     ],
     links: [
